@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Liste des enseignants</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Matricule</th>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Adresse</th>
+        <th>Tel</th>
+        <th>Mail</th>
+        <th>Statut</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${enseignants}">
+        <td th:text="${item.matricule}"></td>
+        <td th:text="${item.prenom}"></td>
+        <td th:text="${item.nom}"></td>
+        <td th:text="${item.adresse}"></td>
+        <td th:text="${item.telephone}"></td>
+        <td th:text="${item.mail}"></td>
+        <td th:text="${item.statut}"></td>
+        <td>
+            <!--                <a th:href="@{detail(id=${item.id})}">Details</a>-->
+            <!--                <a th:href="@{edit(id=${item.id})}">Edit</a>-->
+            <!--                <a onclick="return confirm('Etes-vous sûre?')" th:href="@{delete(id=${item.id})}">Delete</a>-->
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
